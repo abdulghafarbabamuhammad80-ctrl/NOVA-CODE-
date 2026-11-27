@@ -1,841 +1,336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta
-    name="description"
-    content="Nova Code — modern websites and digital experiences designed to turn ideas into something real."
-  >
-
-  <meta name="theme-color" content="#0B0E17">
-
-  <title>Nova Code — We Build What's Next</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Nova Code builds fast, modern websites for businesses, creators and startups.">
+<meta name="theme-color" content="#0B0E17">
+<title>Nova Code — We Build What’s Next</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--void:#0B0E17;--surf:#12172A;--surf2:#181F3A;--core:#5EE6FF;--flare:#8B5CF6;--text:#E8EBF5;--muted:#9AA3BD;--line:rgba(232,235,245,.1);--grad:linear-gradient(135deg,#5EE6FF,#8B5CF6);--d:'Space Grotesk',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--void);color:var(--text);font:16px/1.6 var(--d);overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0)}
+a{color:inherit;text-decoration:none}ul{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--core);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 1.25rem}
+section{padding:5rem 0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:.8rem}
+.lead{color:var(--muted);max-width:520px;font-size:1.05rem}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.6rem;border-radius:12px;font-weight:600;border:1px solid var(--line);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--grad);color:#07101c;border:0}
+.btn.p:hover{box-shadow:0 10px 30px -8px rgba(94,230,255,.55),0 10px 30px -8px rgba(139,92,246,.5);transform:translateY(-2px)}
+.btn.s:hover{border-color:var(--core)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,14,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.02em}
+.brand i{width:34px;height:34px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#07101c;font-style:normal}
+.brand b{color:var(--core)}
+.links{display:flex;align-items:center;gap:1.8rem;color:var(--muted);font-size:.95rem}
+.links a:hover{color:var(--text)}
+.burger{display:none;width:40px;height:40px;background:none;border:0;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--text);margin:6px 8px;transition:.25s}
+@media(max-width:860px){
+.burger{display:block}
+.links{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--surf);padding:.5rem 1.25rem 1.25rem;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s}
+.links.open{transform:none}
+.links a{padding:.9rem 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+.links .btn{margin-top:1rem;border:0}
+.burger.open span:first-child{transform:translateY(4px) rotate(45deg)}
+.burger.open span:last-child{transform:translateY(-4px) rotate(-45deg)}}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 64px);display:flex;align-items:center;overflow:hidden;padding:4rem 0}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 0,var(--void) 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border:1px solid var(--line);border-radius:99px;background:rgba(18,23,42,.8);color:var(--muted);font-size:.85rem;margin-bottom:1.5rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#3DF5A0;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,245,160,.6)}100%{box-shadow:0 0 0 10px transparent}}
+h1{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:700;margin-bottom:1.2rem;text-shadow:0 0 40px rgba(94,230,255,.35)}
+.rot{font-family:var(--m);font-size:clamp(1rem,3.4vw,1.5rem);color:var(--core);min-height:2.2rem;margin-bottom:1rem}
+.rot:after{content:"▍";animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hero .lead{margin:0 auto 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center}
+.proof{display:flex;justify-content:center;gap:2.2rem;margin-top:3rem;color:var(--muted);font-size:.9rem;flex-wrap:wrap}
+.proof b{display:block;font:700 1.6rem var(--m);color:var(--text)}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;background:var(--surf);padding:1rem 0}
+.mq div{display:flex;gap:3rem;width:max-content;animation:mq 28s linear infinite;font:500 1rem var(--m);color:var(--muted)}
+.mq span:nth-child(even){color:var(--core)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* cards */
+.grid{display:grid;gap:1.1rem;margin-top:2.5rem}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:1.8rem;overflow:hidden;transition:transform .3s,border-color .3s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(94,230,255,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:rgba(94,230,255,.45)}
+.card:hover:before{opacity:1}
+.card h3{font-size:1.25rem;margin:.9rem 0 .5rem}
+.card p{color:var(--muted);font-size:.95rem}
+.ic{width:46px;height:46px;border-radius:12px;background:rgba(94,230,255,.1);color:var(--core);display:grid;place-items:center;font-size:1.4rem}
+/* steps */
+.steps{counter-reset:s}
+.steps .card:after{counter-increment:s;content:counter(s);position:absolute;top:1rem;right:1.3rem;font:700 2.6rem var(--m);color:rgba(232,235,245,.07)}
+/* pricing */
+.price{font:700 2.5rem var(--m);margin:.6rem 0}
+.price small{font-size:1.2rem;color:var(--muted)}
+.card ul{margin:1.2rem 0 1.6rem;display:grid;gap:.6rem;font-size:.95rem}
+.card li:before{content:"✓ ";color:var(--core)}
+.card .btn{width:100%}
+.pop{border-color:var(--core);background:linear-gradient(180deg,var(--surf2),var(--surf));box-shadow:0 20px 50px -25px var(--core)}
+.tag{position:absolute;top:1rem;right:1rem;background:var(--grad);color:#07101c;font:700 .72rem var(--m);padding:.3rem .7rem;border-radius:99px}
+/* projects */
+.shot{aspect-ratio:16/9;border-radius:12px;display:grid;place-items:center;font:700 1.2rem var(--m);margin-bottom:1rem;border:1px solid var(--line)}
+.s1{background:linear-gradient(135deg,#0e3a4d,#12172A)}.s2{background:linear-gradient(135deg,#4a1d2e,#12172A)}.s3{background:linear-gradient(135deg,#3b2a0a,#12172A)}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.9rem}
+.chips span{font:500 .75rem var(--m);padding:.25rem .6rem;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.play{display:inline-block;margin-top:1rem;color:var(--core);font-weight:600}
+/* contact */
+.box{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:clamp(1.5rem,5vw,3.5rem);display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));position:relative;overflow:hidden}
+.box:before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 70%);pointer-events:none}
+form{display:grid;gap:1rem;position:relative}
+label{font-size:.88rem;color:var(--muted);display:grid;gap:.4rem}
+input,select,textarea{background:var(--void);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--core);outline:0}
+.note{font-size:.85rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:2.5rem 0 5.5rem;color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+/* floating whatsapp */
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0));z-index:60;background:#25D366;color:#06210f;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
 
-  <!-- =========================
-       NAVIGATION
-  ========================== -->
-
-  <header class="site-header">
-
-    <nav class="navbar">
-
-      <a href="#home" class="brand">
-        <span class="brand-mark">N</span>
-        <span class="brand-name">NOVA<span>CODE</span></span>
-      </a>
-
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        type="button"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div class="nav-links" id="navLinks">
-
-        <a href="#home">Home</a>
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#home" class="brand"><i>N</i>NOVA<b>CODE</b></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="links" id="links">
         <a href="#services">Services</a>
+        <a href="#process">How it works</a>
         <a href="#pricing">Pricing</a>
         <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-
-        <a href="mailto:novacode.ng@gmail.com">📧 Contact Me</a>
-
+        <a href="#contact">Contact</a>
+        <a class="btn p" data-wa="Hello Nova Code, I want a website." target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
-
     </nav>
+  </div>
+</header>
 
-  </header>
-
-
-  <main>
-
-    <!-- =========================
-         HERO
-    ========================== -->
-
-    <section class="hero" id="home">
-
-      <div class="hero-glow"></div>
-
-      <div class="hero-content">
-
-        <div class="hero-badge">
-          <span class="status-dot"></span>
-          <span>Available for new projects</span>
-        </div>
-
-        <p class="eyebrow">
-          <span class="mono">NOVA_CODE / 001</span>
-        </p>
-
-        <h1>
-          We build
-          <span class="gradient-text">what's next.</span>
-        </h1>
-
-        <p class="hero-description">
-          Modern websites and digital experiences designed
-          to turn ideas into something real.
-        </p>
-
-        <div class="hero-actions">
-
-          <a href="#contact" class="btn btn-primary">
-            Start a project
-            <span>↗</span>
-          </a>
-
-          <a href="#projects" class="btn btn-secondary">
-            Explore our work
-          </a>
-
-        </div>
-
-        <div class="hero-meta">
-
-          <div>
-            <span class="meta-value">01</span>
-            <span class="meta-label">Idea</span>
-          </div>
-
-          <div class="meta-line"></div>
-
-          <div>
-            <span class="meta-value">02</span>
-            <span class="meta-label">Build</span>
-          </div>
-
-          <div class="meta-line"></div>
-
-          <div>
-            <span class="meta-value">03</span>
-            <span class="meta-label">Launch</span>
-          </div>
-
-        </div>
-
+<main id="home">
+  <div class="hero">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="pill"><span class="dot"></span>Taking new projects this week</div>
+      <h1>We build<br>what’s next.</h1>
+      <p class="rot" id="rot" aria-live="off"></p>
+      <p class="lead">Fast, modern websites that make people trust you, find you and contact you. Live in days, not months.</p>
+      <div class="cta">
+        <a class="btn p" data-wa="Hello Nova Code, I want a website." target="_blank" rel="noopener">Get a free preview</a>
+        <a class="btn s" href="#projects">See our work</a>
       </div>
-
-    </section>
-
-
-    <!-- =========================
-         SERVICES
-    ========================== -->
-
-    <section class="section services-section" id="services">
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="section-label">
-            01 / SERVICES
-          </p>
-
-          <h2>
-            Digital work that
-            <span class="gradient-text">works.</span>
-          </h2>
-
-        </div>
-
-        <p class="section-intro">
-          From simple landing pages to complete web experiences,
-          we build with purpose.
-        </p>
-
+      <div class="proof">
+        <div><b>2–3 days</b>typical delivery</div>
+        <div><b>50%</b>to start, rest on delivery</div>
+        <div><b>Free</b>preview before you pay</div>
       </div>
-
-
-      <div class="services-grid">
-
-        <article class="service-card">
-
-          <span class="service-number">01</span>
-
-          <div class="service-icon">⌁</div>
-
-          <h3>Website Development</h3>
-
-          <p>
-            Responsive websites built to look great,
-            load quickly, and work across devices.
-          </p>
-
-          <span class="service-arrow">↗</span>
-
-        </article>
-
-
-        <article class="service-card">
-
-          <span class="service-number">02</span>
-
-          <div class="service-icon">◈</div>
-
-          <h3>Landing Pages</h3>
-
-          <p>
-            Focused pages designed to turn visitors
-            into customers, clients, or supporters.
-          </p>
-
-          <span class="service-arrow">↗</span>
-
-        </article>
-
-
-        <article class="service-card">
-
-          <span class="service-number">03</span>
-
-          <div class="service-icon">◇</div>
-
-          <h3>Website Redesign</h3>
-
-          <p>
-            Give an existing website a cleaner,
-            faster, and more modern experience.
-          </p>
-
-          <span class="service-arrow">↗</span>
-
-        </article>
-
-
-        <article class="service-card">
-
-          <span class="service-number">04</span>
-
-          <div class="service-icon">⌘</div>
-
-          <h3>Bug Fixes</h3>
-
-          <p>
-            Troubleshooting and fixing broken layouts,
-            buttons, scripts, and other web issues.
-          </p>
-
-          <span class="service-arrow">↗</span>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         PRICING
-    ========================== -->
-
-    <section class="section pricing-section" id="pricing">
-
-      <div class="section-heading centered">
-
-        <p class="section-label">
-          02 / PRICING
-        </p>
-
-        <h2>
-          Simple pricing.
-          <span class="gradient-text">No surprises.</span>
-        </h2>
-
-        <p class="section-intro">
-          Choose a starting point and we'll build from there.
-        </p>
-
-      </div>
-
-
-      <div class="pricing-grid">
-
-        <!-- STARTER -->
-
-        <article class="pricing-card">
-
-          <p class="pricing-label">
-            STARTER
-          </p>
-
-          <h3>
-            Basic Website
-          </h3>
-
-          <div class="price">
-
-            <span class="currency">
-              ₦
-            </span>
-
-            <span class="price-number">
-              3,000+
-            </span>
-
-          </div>
-
-          <p class="price-note">
-            A simple, professional website to get your idea online.
-          </p>
-
-          <ul class="feature-list">
-            <li>✓ Responsive design</li>
-            <li>✓ Up to 3 pages</li>
-            <li>✓ Contact section</li>
-            <li>✓ Mobile friendly</li>
-          </ul>
-
-          <a href="#contact" class="btn btn-secondary">
-            Choose Starter
-          </a>
-
-        </article>
-
-
-        <!-- PRO -->
-
-        <article class="pricing-card featured">
-
-          <div class="popular-badge">
-            MOST POPULAR
-          </div>
-
-          <p class="pricing-label">
-            PRO
-          </p>
-
-          <h3>
-            Professional Website
-          </h3>
-
-          <div class="price">
-
-            <span class="currency">
-              ₦
-            </span>
-
-            <span class="price-number">
-              5,000+
-            </span>
-
-          </div>
-
-          <p class="price-note">
-            A more advanced website for businesses,
-            creators, and growing projects.
-          </p>
-
-          <ul class="feature-list">
-            <li>✓ Everything in Starter</li>
-            <li>✓ Up to 6 pages</li>
-            <li>✓ Custom interactions</li>
-            <li>✓ Advanced design</li>
-            <li>✓ Basic SEO setup</li>
-          </ul>
-
-          <a href="#contact" class="btn btn-primary">
-            Choose Pro
-          </a>
-
-        </article>
-
-
-        <!-- CUSTOM -->
-
-        <article class="pricing-card">
-
-          <p class="pricing-label">
-            CUSTOM
-          </p>
-
-          <h3>
-            Built For You
-          </h3>
-
-          <div class="price custom-price">
-            Let's Talk
-          </div>
-
-          <p class="price-note">
-            Need something bigger or more specific?
-            Let's discuss your idea and create a custom quote.
-          </p>
-
-          <ul class="feature-list">
-            <li>✓ Custom functionality</li>
-            <li>✓ Custom design</li>
-            <li>✓ Advanced features</li>
-            <li>✓ Project consultation</li>
-          </ul>
-
-          <a href="#contact" class="btn btn-secondary">
-            Discuss Project
-          </a>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         PROJECTS
-    ========================== -->
-
-    <section class="section projects-section" id="projects">
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="section-label">
-            03 / PROJECTS
-          </p>
-
-          <h2>
-            Things we've
-            <span class="gradient-text">built.</span>
-          </h2>
-
-        </div>
-
-        <p class="section-intro">
-          A collection of websites, experiments,
-          and digital projects built by Nova Code.
-        </p>
-
-      </div>
-
-
-      <div class="projects-grid">
-
-        <!-- TOOLHUB -->
-
-        <article class="project-card">
-
-          <div class="project-image project-toolhub">
-
-            <span>
-              PROJECT_001
-            </span>
-
-            <span class="project-type">
-              LIVE WEBSITE
-            </span>
-
-          </div>
-
-          <div class="project-info">
-
-            <div>
-
-              <h3>
-                ToolHub
-              </h3>
-
-              <p>
-                Online Tools Platform
-              </p>
-
-              <div class="project-tags">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-              </div>
-
-            </div>
-
-            <a
-              href="https://abdulghafarbabamuhammad80-ctrl.github.io/"
-              class="project-arrow"
-              aria-label="View ToolHub"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ↗
-            </a>
-
-          </div>
-
-        </article>
-
-
-        <!-- NEON RUNNER -->
-
-        <article class="project-card">
-
-          <div class="project-image project-neon">
-
-            <span>
-              PROJECT_002
-            </span>
-
-            <span class="project-type">
-              GAME PROTOTYPE
-            </span>
-
-          </div>
-
-          <div class="project-info">
-
-            <div>
-
-              <h3>
-                Neon Runner
-              </h3>
-
-              <p>
-                Browser Game Prototype
-              </p>
-
-              <div class="project-tags">
-                <span>JavaScript</span>
-                <span>Canvas</span>
-                <span>Game Dev</span>
-              </div>
-
-            </div>
-
-            <span class="project-arrow">
-              ↗
-            </span>
-
-          </div>
-
-        </article>
-
-
-        <!-- COIN QUEST -->
-
-        <article class="project-card">
-
-          <div class="project-image project-coin">
-
-            <span>
-              PROJECT_003
-            </span>
-
-            <span class="project-type">
-              GAME PROTOTYPE
-            </span>
-
-          </div>
-
-          <div class="project-info">
-
-            <div>
-
-              <h3>
-                Coin Quest
-              </h3>
-
-              <p>
-                Game Development Experiment
-              </p>
-
-              <div class="project-tags">
-                <span>JavaScript</span>
-                <span>Canvas</span>
-                <span>Game Dev</span>
-              </div>
-
-            </div>
-
-            <span class="project-arrow">
-              ↗
-            </span>
-
-          </div>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         ABOUT
-    ========================== -->
-
-    <section class="section about-section" id="about">
-
-      <div class="about-grid">
-
-        <div>
-
-          <p class="section-label">
-            04 / ABOUT
-          </p>
-
-          <h2>
-            Small team.
-            <span class="gradient-text">Big ideas.</span>
-          </h2>
-
-        </div>
-
-        <div class="about-content">
-
-          <p>
-            Nova Code is a web development service focused on
-            creating modern, useful, and memorable digital experiences.
-          </p>
-
-          <p>
-            We believe a website shouldn't just exist.
-            It should have a purpose, feel good to use,
-            and help its owner move forward.
-          </p>
-
-          <div class="about-stat-grid">
-
-            <div>
-
-              <span class="stat-number">
-                ∞
-              </span>
-
-              <span class="stat-label">
-                Ideas welcome
-              </span>
-
-            </div>
-
-            <div>
-
-              <span class="stat-number">
-                100%
-              </span>
-
-              <span class="stat-label">
-                Built with purpose
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =========================
-         CONTACT
-    ========================== -->
-
-    <section class="section contact-section" id="contact">
-
-  <div class="contact-box">
-
-    <div class="contact-glow"></div>
-
-    <p class="section-label">05 / CONTACT</p>
-
-    <h2>
-      Have an idea?
-      <span class="gradient-text">Let's build it.</span>
-    </h2>
-
-    <p>
-      Tell us what you're thinking and let's figure out
-      how to turn it into something real.
-    </p>
-
-    <form class="project-form" id="projectForm">
-
-      <div class="form-group">
-        <label for="clientName">Your name</label>
-
-        <input
-          type="text"
-          id="clientName"
-          name="clientName"
-          placeholder="Enter your name"
-          required
-        >
-      </div>
-
-
-      <div class="form-group">
-        <label for="service">What do you need?</label>
-
-        <select id="service" name="service" required>
-
-          <option value="" disabled selected>
-            Select a service
-          </option>
-
-          <option value="Website Development">
-            Website Development
-          </option>
-
-          <option value="Landing Page">
-            Landing Page
-          </option>
-
-          <option value="Website Redesign">
-            Website Redesign
-          </option>
-
-          <option value="Bug Fix">
-            Bug Fix
-          </option>
-
-          <option value="Custom Project">
-            Custom Project
-          </option>
-
-        </select>
-      </div>
-
-
-      <div class="form-group">
-        <label for="budget">Budget</label>
-
-        <select id="budget" name="budget" required>
-
-          <option value="" disabled selected>
-            Select your budget
-          </option>
-
-          <option value="₦3,000 - ₦5,000">
-            ₦3,000 – ₦5,000
-          </option>
-
-          <option value="₦5,000 - ₦10,000">
-            ₦5,000 – ₦10,000
-          </option>
-
-          <option value="₦10,000+">
-            ₦10,000+
-          </option>
-
-          <option value="Not sure yet">
-            I'm not sure yet
-          </option>
-
-        </select>
-      </div>
-
-
-      <div class="form-group">
-
-        <label for="projectDescription">
-          Tell us about your project
-        </label>
-
-        <textarea
-          id="projectDescription"
-          name="projectDescription"
-          rows="5"
-          placeholder="What do you want us to build?"
-          required
-        ></textarea>
-
-      </div>
-
-
-      <button
-        type="submit"
-        class="btn btn-primary form-submit"
-      >
-        Send Project Request
-        <span>↗</span>
-      </button>
-          <div
-        class="form-success"
-        id="formSuccess"
-        aria-hidden="true"
-      >
-        <span class="success-icon">✓</span>
-        <div>
-          <strong>Request prepared successfully.</strong>
-          <p>Your email app should open with your project details ready to send.</p>
-        </div>
-      </div>
-    </form>
-
+    </div>
   </div>
 
-</section>
-
-  </main>
-
-
-  <!-- =========================
-       FOOTER
-  ========================== -->
-
-  <footer class="site-footer">
-
-    <div class="footer-main">
-
-      <a href="#home" class="brand">
-
-        <span class="brand-mark">
-          N
-        </span>
-
-        <span class="brand-name">
-          NOVA<span>CODE</span>
-        </span>
-
-      </a>
-
-      <p>
-        We build what's next.
-      </p>
-
+  <div class="mq" aria-hidden="true">
+    <div>
+      <span>Business websites</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Redesigns</span><span>✦</span><span>Bug fixes</span><span>✦</span><span>Mobile first</span><span>✦</span>
+      <span>Business websites</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Redesigns</span><span>✦</span><span>Bug fixes</span><span>✦</span><span>Mobile first</span><span>✦</span>
     </div>
+  </div>
 
-    <div class="footer-bottom">
-
-      <span>
-        © 2026 Nova Code
-      </span>
-
-      <span class="footer-mono">
-        BUILT WITH PURPOSE.
-      </span>
-
+  <section id="services">
+    <div class="wrap">
+      <h2 class="rv">Websites that do a job.</h2>
+      <p class="lead rv">Pick what you need. Every site is built to load fast and look right on a phone.</p>
+      <div class="grid g4">
+        <article class="card rv"><div class="ic">⌁</div><h3>Business websites</h3><p>A professional home for your shop, school, church or brand, with your contact details front and center.</p></article>
+        <article class="card rv"><div class="ic">◈</div><h3>Landing pages</h3><p>One focused page that turns visitors into customers, bookings or sign-ups.</p></article>
+        <article class="card rv"><div class="ic">◇</div><h3>Redesigns</h3><p>Already have a site that looks old or breaks on phones? We make it clean and fast.</p></article>
+        <article class="card rv"><div class="ic">⌘</div><h3>Bug fixes</h3><p>Broken button, layout or script? Send it over and we’ll fix it.</p></article>
+      </div>
     </div>
+  </section>
 
-  </footer>
+  <section id="process" style="background:var(--surf);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <h2 class="rv">From message to live site in three steps.</h2>
+      <div class="grid g3 steps">
+        <article class="card rv"><h3>Tell us your idea</h3><p>Message us on WhatsApp with what you do and what you want your site to say.</p></article>
+        <article class="card rv"><h3>See a free preview</h3><p>We build a first version. You look at it, tell us what to change, and only then pay the first half.</p></article>
+        <article class="card rv"><h3>Go live</h3><p>You pay the rest, we publish your site and send you the link.</p></article>
+      </div>
+    </div>
+  </section>
 
+  <section id="pricing">
+    <div class="wrap">
+      <h2 class="rv">Simple pricing. No surprises.</h2>
+      <p class="lead rv">Prices start here. Bigger or more custom jobs get a quote.</p>
+      <div class="grid g3">
+        <article class="card rv">
+          <h3>Starter</h3><p>A clean site to get you online.</p>
+          <div class="price"><small>₦</small>15,000+</div>
+          <ul><li>Up to 3 pages</li><li>Looks great on phones</li><li>WhatsApp and contact button</li><li>Free preview first</li></ul>
+          <a class="btn s" data-wa="Hello Nova Code, I want the Starter website." target="_blank" rel="noopener">Choose Starter</a>
+        </article>
+        <article class="card pop rv">
+          <span class="tag">Most popular</span>
+          <h3>Pro</h3><p>For businesses that want to stand out.</p>
+          <div class="price"><small>₦</small>30,000+</div>
+          <ul><li>Everything in Starter</li><li>Up to 6 pages</li><li>Animations and custom design</li><li>Basic Google search setup</li></ul>
+          <a class="btn p" data-wa="Hello Nova Code, I want the Pro website." target="_blank" rel="noopener">Choose Pro</a>
+        </article>
+        <article class="card rv">
+          <h3>Custom</h3><p>Bigger or more specific needs.</p>
+          <div class="price" style="font-size:1.9rem">Let’s talk</div>
+          <ul><li>Custom features</li><li>Games and web tools</li><li>Ongoing updates</li><li>Quote after a quick chat</li></ul>
+          <a class="btn s" data-wa="Hello Nova Code, I want a custom project." target="_blank" rel="noopener">Get a quote</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <!-- Main JavaScript -->
-  <script src="script.js"></script>
+  <section id="projects" style="background:var(--surf);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <h2 class="rv">Real things we’ve built.</h2>
+      <p class="lead rv">Tap any project to open it live.</p>
+      <div class="grid g3">
+        <article class="card rv"><div class="shot s1">ToolHub</div><h3>ToolHub</h3><p>An online tools platform.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="play" href="https://abdulghafarbabamuhammad80-ctrl.github.io/" target="_blank" rel="noopener">Open ToolHub ↗</a></article>
+        <article class="card rv"><div class="shot s2">Heavy Shooter</div><h3>Heavy Shooter</h3><p>A browser shooting game.</p><div class="chips"><span>JavaScript</span><span>Canvas</span><span>Game</span></div><a class="play" href="https://abdulghafarbabamuhammad80-ctrl.github.io/Heavy-shooter/" target="_blank" rel="noopener">Play now ↗</a></article>
+        <article class="card rv"><div class="shot s3">Coin Quest</div><h3>Coin Quest</h3><p>A coin-collecting browser game.</p><div class="chips"><span>JavaScript</span><span>Canvas</span><span>Game</span></div><a class="play" href="https://abdulghafarbabamuhammad80-ctrl.github.io/coin-quest-/" target="_blank" rel="noopener">Play now ↗</a></article>
+      </div>
+    </div>
+  </section>
 
+  <section id="contact">
+    <div class="wrap">
+      <div class="box rv">
+        <div style="position:relative">
+          <h2>Have an idea? Let’s build it.</h2>
+          <p class="lead">Fill this in and your WhatsApp opens with the message ready. Hit send and we’ll reply with a free preview plan.</p>
+          <p class="note" style="margin-top:1.2rem">Prefer email? Use the second button.</p>
+        </div>
+        <form id="f">
+          <label>Your name<input id="n" required placeholder="Enter your name" autocomplete="name"></label>
+          <label>What do you need?
+            <select id="sv" required>
+              <option value="" disabled selected>Select a service</option>
+              <option>Business website</option><option>Landing page</option><option>Website redesign</option><option>Bug fix</option><option>Custom project</option>
+            </select>
+          </label>
+          <label>Budget
+            <select id="bd" required>
+              <option value="" disabled selected>Select your budget</option>
+              <option>₦15,000 – ₦30,000</option><option>₦30,000 – ₦60,000</option><option>₦60,000+</option><option>Not sure yet</option>
+            </select>
+          </label>
+          <label>Tell us about your project<textarea id="ds" rows="4" required placeholder="What do you want us to build?"></textarea></label>
+          <button class="btn p" type="submit">Send on WhatsApp</button>
+          <button class="btn s" type="button" id="em">Send by email instead</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand"><i>N</i>NOVA<b>CODE</b></span>
+    <span>© <span id="yr">2026</span> Nova Code. Built with purpose.</span>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Hello Nova Code, I want a website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+/* ====== EDIT THESE TWO LINES ====== */
+const WA = "234XXXXXXXXXX";           // your WhatsApp number: country code, no + and no leading 0
+const EMAIL = "novacode.ng@gmail.com";
+/* ================================== */
+const $ = s => document.querySelector(s);
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
+$("#yr").textContent = new Date().getFullYear();
+
+// menu
+const b = $("#burger"), l = $("#links");
+const closeMenu = () => { l.classList.remove("open"); b.classList.remove("open"); b.setAttribute("aria-expanded", "false"); };
+b.onclick = () => { const o = l.classList.toggle("open"); b.classList.toggle("open", o); b.setAttribute("aria-expanded", o); };
+l.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+
+// typing rotator
+const words = ["restaurants and shops", "schools and churches", "creators and brands", "startups and ideas"];
+let wi = 0, ci = 0, del = false;
+(function type() {
+  const w = words[wi], r = $("#rot");
+  r.textContent = "Websites for " + w.slice(0, ci);
+  if (!del && ci++ === w.length) { del = true; return setTimeout(type, 1400); }
+  if (del && --ci < 0) { del = false; ci = 0; wi = (wi + 1) % words.length; }
+  setTimeout(type, del ? 35 : 70);
+})();
+
+// reveal + card spotlight
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach(e => io.observe(e));
+document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", e.clientX - r.left + "px");
+  c.style.setProperty("--my", e.clientY - r.top + "px");
+}));
+
+// warp-speed starfield (the hero moment)
+(() => {
+  const c = $("#stars"), x = c.getContext("2d"); let w, h, S = [];
+  const mk = () => ({ x: (Math.random() - .5) * w, y: (Math.random() - .5) * h, z: Math.random() * w });
+  const rs = () => { w = c.width = c.offsetWidth; h = c.height = c.offsetHeight; S = Array.from({ length: w < 600 ? 110 : 220 }, mk); };
+  rs(); addEventListener("resize", rs);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function f() {
+    x.clearRect(0, 0, w, h);
+    for (const s of S) {
+      const pz = s.z; s.z -= still ? 0 : 3;
+      if (s.z < 1) { Object.assign(s, mk()); s.z = w; continue; }
+      const k = w / s.z, px = s.x * k + w / 2, py = s.y * k + h / 2;
+      const k2 = w / pz, qx = s.x * k2 + w / 2, qy = s.y * k2 + h / 2;
+      x.strokeStyle = s.x > 0 ? "#5EE6FF" : "#8B5CF6";
+      x.globalAlpha = Math.min(1, 1.2 - s.z / w);
+      x.lineWidth = Math.max(.6, (1 - s.z / w) * 2.2);
+      x.beginPath(); x.moveTo(qx, qy); x.lineTo(px, py); x.stroke();
+    }
+    requestAnimationFrame(f);
+  })();
+})();
+
+// form: WhatsApp first, email as backup
+const msg = () =>
+  `Hello Nova Code! 👋\n\nI'd like to start a project.\n\nName: ${$("#n").value.trim()}\nService: ${$("#sv").value}\nBudget: ${$("#bd").value}\n\nProject details:\n${$("#ds").value.trim()}\n\nSent from the Nova Code website. 🚀`;
+$("#f").addEventListener("submit", e => { e.preventDefault(); window.open(wa(msg()), "_blank", "noopener"); });
+$("#em").addEventListener("click", () => {
+  if (!$("#f").reportValidity()) return;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Nova Code Project Request — " + $("#sv").value)}&body=${encodeURIComponent(msg())}`;
+});
+</script>
 </body>
 </html>
